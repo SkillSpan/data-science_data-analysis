@@ -56,6 +56,7 @@ Database / Frontend
 - Weighted Skill Match calculation.
 - Critical-skill detection.
 - Critical-skill readiness cap.
+- Multi-type learner recommendations (`POST /api/v1/recommendations`, see `docs/api/recommendation_api.md`).
 - Stable Backend identifiers in request and response.
 - Algorithm versioning.
 - `X-Request-ID` correlation support.
