@@ -105,7 +105,7 @@ Identical requests (including `as_of`) produce identical responses.
       "item_id": 10,
       "item_type": "project",
       "rank": 1,
-      "score": 87.5,
+      "score": 94.17,
       "reasons": ["Matches 1 of 2 required skills.", "Aligned with your target career role: Backend Developer."],
       "matched_skills": [
         { "skill_id": 1, "skill_name": "Python", "learner_level": 4.0, "required_level": 3.0 }
@@ -120,7 +120,14 @@ Identical requests (including `as_of`) produce identical responses.
           "is_critical": false
         }
       ],
-      "limiting_factors": ["Skill gap in Docker: level 2 of 3 required."]
+      "limiting_factors": ["Skill gap in Docker: level 2 of 3 required."],
+      "score_components": {
+        "skill_match": {"score": 83.33, "weight": 0.35, "contribution": 29.1655, "applicable": true},
+        "career_relevance": {"score": 100.0, "weight": 0.2, "contribution": 20.0, "applicable": true},
+        "interest_match": {"score": 100.0, "weight": 0.1, "contribution": 10.0, "applicable": true},
+        "level_fit": {"score": 100.0, "weight": 0.2, "contribution": 20.0, "applicable": true},
+        "availability_fit": {"score": 100.0, "weight": 0.15, "contribution": 15.0, "applicable": true}
+      }
     }
   ],
   "no_results": null,
@@ -153,7 +160,9 @@ Returned as HTTP 422 with `detail: { code, message }`:
 - `UNSUPPORTED_CONFIGURATION_VERSION`
 - `DUPLICATE_ITEM_ID`
 
-## Out of scope
+## Company ranking
 
-Ranking company candidates by job requirements is not part of this endpoint. It requires a separate
-endpoint that receives only candidates who consented to appear after Laravel-side filtering.
+Company candidates are ranked by the separate internal
+`POST /api/v1/company-candidate-ranking` endpoint. Laravel must filter for current
+company visibility and permitted evidence before sending candidates. See
+[`company_candidate_ranking_api.md`](company_candidate_ranking_api.md).

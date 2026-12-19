@@ -453,6 +453,23 @@ def _score_item(
         2,
     )
 
+    factor_results = {
+        "skill_match": skill_result,
+        "career_relevance": career_result,
+        "interest_match": interest_result,
+        "level_fit": level_result,
+        "availability_fit": availability_result,
+    }
+    score_components = {
+        name: {
+            "score": float(result["score"]),
+            "weight": float(getattr(weights, name)),
+            "contribution": round(float(result["score"]) * float(getattr(weights, name)), 4),
+            "applicable": bool(result["applicable"]),
+        }
+        for name, result in factor_results.items()
+    }
+
     reasons, limiting_factors = _build_reasons_and_limits(
         item,
         item_type,
@@ -479,6 +496,7 @@ def _score_item(
         "matched_skills": skill_result["matched"],
         "gaps": skill_result["gaps"],
         "limiting_factors": limiting_factors,
+        "score_components": score_components,
     }
 
 
@@ -723,6 +741,7 @@ def generate_recommendations(
                 "matched_skills": candidate["matched_skills"],
                 "gaps": candidate["gaps"],
                 "limiting_factors": candidate["limiting_factors"],
+                "score_components": candidate["score_components"],
             }
         )
 

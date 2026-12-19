@@ -143,9 +143,15 @@ def test_returns_ranked_results_with_required_fields() -> None:
             "matched_skills",
             "gaps",
             "limiting_factors",
+            "score_components",
         }
         assert item["item_type"] in {"project", "resource", "assessment", "role"}
         assert item["reasons"]
+        components = item["score_components"]
+        assert set(components) == {
+            "skill_match", "career_relevance", "interest_match", "level_fit", "availability_fit"
+        }
+        assert round(sum(part["contribution"] for part in components.values()), 2) == item["score"]
 
 
 def test_is_deterministic_for_identical_inputs() -> None:

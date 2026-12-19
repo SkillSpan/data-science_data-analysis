@@ -235,6 +235,23 @@ class RecommendationSkillGap(BaseModel):
     is_critical: bool
 
 
+class RecommendationScoreComponent(BaseModel):
+    """Show the factor score and its weighted contribution to the total."""
+
+    score: float = Field(..., ge=0, le=100)
+    weight: float = Field(..., ge=0, le=1)
+    contribution: float = Field(..., ge=0, le=100)
+    applicable: bool
+
+
+class RecommendationScoreComponents(BaseModel):
+    skill_match: RecommendationScoreComponent
+    career_relevance: RecommendationScoreComponent
+    interest_match: RecommendationScoreComponent
+    level_fit: RecommendationScoreComponent
+    availability_fit: RecommendationScoreComponent
+
+
 class RecommendationResult(BaseModel):
     """Represent one ranked, explainable recommendation result."""
 
@@ -246,6 +263,7 @@ class RecommendationResult(BaseModel):
     matched_skills: list[RecommendationMatchedSkill] = Field(default_factory=list)
     gaps: list[RecommendationSkillGap] = Field(default_factory=list)
     limiting_factors: list[str] = Field(default_factory=list)
+    score_components: RecommendationScoreComponents
 
 
 class RecommendationNoResultReason(BaseModel):
