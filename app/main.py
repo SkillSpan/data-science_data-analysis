@@ -17,6 +17,7 @@ from app.api.routes.skill_match import router as skill_match_router
 from app.api.routes.skill_confidence import router as skill_confidence_router
 from app.api.routes.project_matching import router as project_matching_router
 from app.api.routes.recommendation import router as recommendation_router
+from app.api.routes.company_candidate_ranking import router as company_candidate_ranking_router
 from app.api.routes.roadmap import router as roadmap_router
 from app.api.routes.assistant import router as assistant_router
 
@@ -126,6 +127,7 @@ app.include_router(career_role_configuration_router)
 app.include_router(skill_confidence_router)
 app.include_router(project_matching_router)
 app.include_router(recommendation_router)
+app.include_router(company_candidate_ranking_router)
 app.include_router(roadmap_router)
 app.include_router(assistant_router)
 
